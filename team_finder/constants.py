@@ -1,0 +1,28 @@
+# Длины полей
+MAX_LENGTH_NAME = 124
+MAX_LENGTH_SURNAME = 124
+MAX_LENGTH_PHONE = 12
+MAX_LENGTH_ABOUT = 256
+MAX_LENGTH_PROJECT_NAME = 200
+MAX_LENGTH_PROJECT_STATUS = 6
+MAX_LENGTH_SKILL_NAME = 124
+
+# Статусы проекта
+STATUS_CHOICES = [
+    ("open", "Open"),
+    ("closed", "Closed"),
+]
+
+# Пагинация
+PAGINATION_SIZE = 12
+SKILLS_AUTOCOMPLETE_LIMIT = 10
+
+# Внешние ссылки
+GITHUB_DOMAIN = "github.com"
+
+# Генерация аватара
+AVATAR_SIZE = (200, 200)
+AVATAR_FONT_SIZE = 120
+AVATAR_FONT_NAME = "arial.ttf"
+AVATAR_TEXT_COLOR = "white"
+AVATAR_ANCHOR_OFFSET = 10
