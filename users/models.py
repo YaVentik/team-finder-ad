@@ -2,17 +2,14 @@ import io
 import random
 import uuid
 
-
-from django.core.files.base import ContentFile
-from django.urls import reverse
-from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
-
+from django.core.files.base import ContentFile
+from django.db import models
+from django.urls import reverse
 from PIL import Image, ImageDraw, ImageFont
 
-from users.manager import UserManager
-
 from team_finder import constants
+from users.manager import UserManager
 
 
 class User(AbstractBaseUser, PermissionsMixin):
@@ -21,7 +18,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     surname = models.CharField(max_length=constants.MAX_LENGTH_SURNAME)
     phone = models.CharField(
         max_length=constants.MAX_LENGTH_PHONE,
-        unique=True
+        unique=True,
+        blank=True,
+        null=True
     )
     avatar = models.ImageField(upload_to='avatars/', blank=True)
     github_url = models.URLField(blank=True)
@@ -54,19 +53,9 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def create_default_avatar(self):
         """Создаёт аватар с буквой пользователя."""
-        palette = [
-            (52, 152, 219),
-            (46, 204, 113),
-            (52, 73, 94),
-            (243, 156, 18),
-            (211, 84, 0),
-            (142, 68, 173),
-            (26, 188, 156),
-            (41, 128, 185)
-        ]
 
         size = constants.AVATAR_SIZE
-        img = Image.new('RGB', size, color=random.choice(palette))
+        img = Image.new('RGB', size, color=random.choice(constants.AVATAR_PALETTE))
         draw = ImageDraw.Draw(img)
 
         letter = self.name[0].upper() if self.name else 'U'
@@ -79,11 +68,11 @@ class User(AbstractBaseUser, PermissionsMixin):
         except Exception:
             font = ImageFont.load_default()
 
+        origin = constants.AVATAR_TEXT_ORIGIN
+
         try:
-            left, top, right, bottom = draw.textbbox(
-                (0, 0), letter, font=font
-            )
-            w, h = right - left, bottom - top
+            bbox = draw.textbbox(origin, letter, font=font)
+            w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
         except AttributeError:
             w, h = draw.textsize(letter, font=font)
 

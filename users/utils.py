@@ -15,7 +15,6 @@ class GitHubUrlValidator:
 def normalize_phone(raw_phone):
     """
     Приводит телефон к единому формату +7XXXXXXXXXX.
-    Возвращает None, если формат неверный.
     """
 
     digits = ''.join(c for c in raw_phone if c.isdigit())

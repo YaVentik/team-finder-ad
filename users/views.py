@@ -1,13 +1,11 @@
 from django.contrib.auth import (
     get_user_model, login, logout, update_session_auth_hash
 )
-from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
 
-
-from .forms import LoginForm, PasswordChangeForm, ProfileEditForm, RegisterForm
-
-from .services import paginate
+from users.forms import LoginForm, PasswordChangeForm, ProfileEditForm, RegisterForm
+from users.services import paginate
 
 User = get_user_model()
 

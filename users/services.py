@@ -1,6 +1,6 @@
-from team_finder import constants
-
 from django.core.paginator import Paginator
+
+from team_finder import constants
 
 
 def paginate(request, queryset, page_size=constants.PAGINATION_SIZE):

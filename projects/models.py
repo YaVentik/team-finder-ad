@@ -1,8 +1,8 @@
-from team_finder import constants
-
 from django.conf import settings
-from django.urls import reverse
 from django.db import models
+from django.urls import reverse
+
+from team_finder import constants
 
 
 class Skill(models.Model):
@@ -31,7 +31,7 @@ class Project(models.Model):
     status = models.CharField(
         max_length=constants.MAX_LENGTH_PROJECT_STATUS,
         choices=constants.STATUS_CHOICES,
-        default='open'
+        default=constants.STATUS_OPEN,
     )
     participants = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
